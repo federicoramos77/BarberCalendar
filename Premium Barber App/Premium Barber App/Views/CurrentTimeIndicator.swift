@@ -11,7 +11,7 @@ struct CurrentTimeIndicator: View {
         HStack(spacing: 0) {
             Text(timeString)
                 .font(AppTypography.timeFormat2Semibold)
-                .foregroundStyle(AppColors.primaryText)
+                .foregroundStyle(AppColors.primary900)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(AppColors.currentTimeGreen)

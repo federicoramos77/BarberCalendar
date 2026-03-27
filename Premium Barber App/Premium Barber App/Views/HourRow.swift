@@ -5,11 +5,16 @@ struct HourRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            Text(hourString)
-                .font(AppTypography.timeFormat1Medium)
-                .foregroundStyle(AppColors.secondaryText)
-                .frame(width: AppSpacing.timeGridLeadingWidth, alignment: .leading)
-                .offset(y: -7)
+            HStack(spacing: 4) {
+                Text(hourNumber)
+                    .font(AppTypography.timeFormat1Medium)
+                    .foregroundStyle(AppColors.pickerTextList2)
+                Text(hourPeriod)
+                    .font(AppTypography.timeFormat1Medium)
+                    .foregroundStyle(AppColors.secondaryText)
+            }
+            .frame(width: AppSpacing.timeGridLeadingWidth, alignment: .leading)
+            .offset(y: -7)
 
             DashedLine()
                 .stroke(style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
@@ -19,9 +24,13 @@ struct HourRow: View {
         .padding(.leading, AppSpacing.screenHorizontalPadding)
     }
 
-    private var hourString: String {
-        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: .now)!
-        return AppDateFormatters.hourAMPM.string(from: date).lowercased()
+    private var hourNumber: String {
+        let h = hour % 12
+        return h == 0 ? "12" : "\(h)"
+    }
+
+    private var hourPeriod: String {
+        hour < 12 ? "am" : "pm"
     }
 }
 

@@ -3,43 +3,49 @@ import SwiftUI
 // Colors extracted from Figma design spec (Resources/Colors & Overlays.png)
 // Palette rows: black/solid, black/muted, grey/solid, grey/muted, primary, red, yellow
 enum AppColors {
-    // Backgrounds — black/solid palette
-    static let screenBackground = Color(hex: 0x121212)   // black/solid 700
-    static let cardBackground = Color(hex: 0x1C1C1C)     // black/solid 500
-    static let elevatedSurface = Color(hex: 0x262626)     // black/solid 400
+    // Backgrounds
+    static let screenBackground = Color(hex: 0x121212)
+    static let cardBackground = Color(hex: 0x1C1C1C)
+    static let elevatedSurface = Color(hex: 0x262626)
 
     // Day strip
-    static let todayHighlight = Color(hex: 0x262626)      // black/solid 400
+    static let todayHighlight = Color(hex: 0x262626)
 
-    // Current time — primary palette
-    static let currentTimeGreen = Color(hex: 0x83BB97)    // primary 100
+    // Primary palette
+    static let primary900 = Color(hex: 0x0A130E)
+    static let currentTimeGreen = Color(hex: 0x83BB97)
 
-    // Payment badges — red palette
-    static let paymentFailedBg = Color(hex: 0x461A1B).opacity(0.4)  // red 700 at 40%
-    static let paymentFailedText = Color(hex: 0xC5565A)   // red 300
-    static let noCardBg = Color(hex: 0x493F2E).opacity(0.4)  // yellow 700 at 40%
-    static let noCardText = Color(hex: 0xC4A56A)          // yellow 400
+    // Payment badges
+    static let paymentFailedBg = Color(hex: 0x461A1B).opacity(0.4)
+    static let paymentFailedText = Color(hex: 0xC5565A)
+    static let noCardBg = Color(hex: 0x493F2E).opacity(0.4)
+    static let noCardText = Color(hex: 0xC4A56A)
 
-    // Text — black/solid + black/muted palettes
+    // Text
     static let primaryText = Color.white
-    static let secondaryText = Color(hex: 0x888888)       // black/muted 900
-    static let tertiaryText = Color(hex: 0x575757)        // black/solid 50
+    static let pickerTextList2 = Color(hex: 0xDDDDDD)
+    static let listItemTitle = Color(hex: 0xFBFBFB)
+    static let listItem = Color(hex: 0xACACAC)
+    static let cardText = Color(hex: 0x888888)
+    static let secondaryText = Color(hex: 0x888888)
+    static let listItemTime = Color(hex: 0x545454)
+    static let pastDay = Color(hex: 0x4D4D4D)
+    static let tertiaryText = Color(hex: 0x575757)
 
     // Grid
     static let gridLine = Color.white.opacity(0.06)
 
-    // Buttons — yellow palette
-    static let buttonBackground = Color(hex: 0xF8ECDB)    // yellow 50
-    static let buttonText = Color(hex: 0x121212)           // black/solid 700
+    // Buttons
+    static let buttonBackground = Color(hex: 0xF8ECDB)
+    static let buttonText = Color(hex: 0x121212)
 
     // Tab bar
-    static let tabBarBackground = Color(hex: 0x161616)    // black/solid 600
-    static let tabBarActive = Color.white
-    static let tabBarInactive = Color(hex: 0x575757)      // black/solid 50
+    static let tabBarBackground = Color(hex: 0x1C1C1C).opacity(0.75)
+    static let tabBar = Color(hex: 0xF4F4F4)
 
     // Skeleton
-    static let skeletonBase = Color(hex: 0x1C1C1C)        // black/solid 500
-    static let skeletonHighlight = Color(hex: 0x262626)    // black/solid 400
+    static let skeletonBase = Color(hex: 0x1C1C1C)
+    static let skeletonHighlight = Color(hex: 0x262626)
 }
 
 extension Color {

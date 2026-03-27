@@ -9,21 +9,26 @@ struct AppointmentCardView: View {
             HStack(spacing: 4) {
                 Text(appointment.clientName)
                     .font(AppTypography.title3Bold)
-                    .foregroundStyle(AppColors.primaryText)
+                    .foregroundStyle(AppColors.listItemTitle)
                     .lineLimit(1)
                     .truncationMode(.tail)
 
-                Text(timeString)
-                    .font(AppTypography.text3Regular)
-                    .foregroundStyle(AppColors.secondaryText)
-                    .lineLimit(1)
-                    .layoutPriority(1)
+                HStack(spacing: 2) {
+                    Text(timeHourMinute)
+                        .font(AppTypography.text3Regular)
+                        .foregroundStyle(AppColors.listItem)
+                    Text(timePeriod)
+                        .font(AppTypography.text3Regular)
+                        .foregroundStyle(AppColors.listItemTime)
+                }
+                .lineLimit(1)
+                .layoutPriority(1)
             }
 
             if !appointment.services.isEmpty {
                 Text(appointment.services.joined(separator: " \u{00B7} "))
                     .font(AppTypography.text4Medium)
-                    .foregroundStyle(AppColors.tertiaryText)
+                    .foregroundStyle(AppColors.cardText)
                     .lineLimit(2)
             }
         }
@@ -42,16 +47,23 @@ struct AppointmentCardView: View {
     private var paymentBadge: some View {
         switch appointment.paymentStatus {
         case .failed:
-            BadgeCapsule(text: "payment failed", textColor: AppColors.paymentFailedText, bgColor: AppColors.paymentFailedBg)
+            BadgeCapsule(text: "payment failed", textColor: AppColors.paymentFailedText)
         case .noCard:
-            BadgeCapsule(text: "no card", textColor: AppColors.noCardText, bgColor: AppColors.noCardBg)
+            BadgeCapsule(text: "no card", textColor: AppColors.noCardText)
         case .paid:
             EmptyView()
         }
     }
 
-    private var timeString: String {
-        AppDateFormatters.hourMinuteAMPM.string(from: appointment.startTime).lowercased()
+    private var timeHourMinute: String {
+        let formatter = AppDateFormatters.hourMinuteCompact
+        let full = formatter.string(from: appointment.startTime).lowercased()
+        // Strip am/pm suffix
+        return full.replacingOccurrences(of: "am", with: "").replacingOccurrences(of: "pm", with: "")
+    }
+
+    private var timePeriod: String {
+        Calendar.current.component(.hour, from: appointment.startTime) < 12 ? "am" : "pm"
     }
 }
 

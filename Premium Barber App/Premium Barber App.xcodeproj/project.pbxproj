@@ -14,9 +14,9 @@
 		7A831C6C2F770CDB00C171ED /* Exceptions for "Premium Barber App" folder in "Premium Barber App" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Resources/Buttons.png,
-				"Resources/Colors & Overlays.png",
-				Resources/Typography.png,
+				Resources/References/Buttons.png,
+				"Resources/References/Colors & Overlays.png",
+				Resources/References/Typography.png,
 			);
 			target = 7A831AE92F76BF6D00C171ED /* Premium Barber App */;
 		};
