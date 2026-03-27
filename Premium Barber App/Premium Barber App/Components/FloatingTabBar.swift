@@ -16,10 +16,16 @@ struct TabItem: Identifiable {
     }
 }
 
-struct FloatingTabBar: View {
+struct FloatingTabBar<Trailing: View>: View {
     @Binding var selectedTab: Int
     let tabs: [TabItem]
-    var trailingItem: TabItem?
+    let trailing: Trailing
+
+    init(selectedTab: Binding<Int>, tabs: [TabItem], @ViewBuilder trailing: () -> Trailing) {
+        self._selectedTab = selectedTab
+        self.tabs = tabs
+        self.trailing = trailing()
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -33,15 +39,13 @@ struct FloatingTabBar: View {
             .background(AppColors.tabBarBackground, in: Capsule())
             .glassEffect()
 
-            if let trailing = trailingItem {
-                tabButton(trailing, isCircle: true)
-            }
+            trailing
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 20)
     }
 
-    private func tabButton(_ tab: TabItem, isCircle: Bool = false) -> some View {
+    private func tabButton(_ tab: TabItem) -> some View {
         let isActive = selectedTab == tab.id
         return Button(action: { selectedTab = tab.id }) {
             VStack(spacing: 3) {
@@ -62,30 +66,18 @@ struct FloatingTabBar: View {
                 Text(tab.label)
                     .font(AppTypography.tabBarLabel)
             }
-            .frame(width: isCircle ? 56 : 70, height: 48)
+            .frame(width: 70, height: 48)
             .foregroundStyle(AppColors.tabBar)
             .background(
-                Group {
-                    if isCircle {
-                        Circle().fill(AppColors.tabBarBackground)
-                    } else {
-                        RoundedRectangle(cornerRadius: 25)
-                            .fill(isActive ? AppColors.elevatedSurface : .clear)
-                    }
-                }
+                RoundedRectangle(cornerRadius: 25)
+                    .fill(isActive ? AppColors.elevatedSurface : .clear)
             )
-            .conditionalGlass(isCircle)
         }
     }
 }
 
-private extension View {
-    @ViewBuilder
-    func conditionalGlass(_ apply: Bool) -> some View {
-        if apply {
-            self.glassEffect()
-        } else {
-            self
-        }
+extension FloatingTabBar where Trailing == EmptyView {
+    init(selectedTab: Binding<Int>, tabs: [TabItem]) {
+        self.init(selectedTab: selectedTab, tabs: tabs) { EmptyView() }
     }
 }

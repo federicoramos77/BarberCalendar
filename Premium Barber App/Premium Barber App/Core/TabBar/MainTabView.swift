@@ -10,25 +10,35 @@ struct MainTabView: View {
         TabItem(id: 3, label: "payouts", activeIcon: "icon-payouts-fill", inactiveIcon: "icon-payouts-outline"),
     ]
 
-    private let profileTab = TabItem(
-        id: 4, label: "profile", activeIcon: "person.fill", inactiveIcon: "person", isSystemIcon: true
-    )
-
     var body: some View {
         ZStack(alignment: .bottom) {
             Group {
                 switch selectedTab {
                 case 1: CalendarDayView()
+                case 4: placeholderTab("profile")
                 default: placeholderTab(tabs.first(where: { $0.id == selectedTab })?.label ?? "")
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            FloatingTabBar(
-                selectedTab: $selectedTab,
-                tabs: tabs,
-                trailingItem: profileTab
-            )
+            FloatingTabBar(selectedTab: $selectedTab, tabs: tabs) {
+                Button(action: { selectedTab = 4 }) {
+                    Circle()
+                        .fill(AppColors.tabBarBackground)
+                        .frame(width: 56)
+                        .glassEffect()
+                        .overlay(
+                            Circle()
+                                .overlay(
+                                    Image("Profile")
+                                        .resizable()
+                                        .scaledToFill()
+                                )
+                                .frame(width: 48)
+                                .clipShape(Circle())
+                        )
+                }
+            }
         }
         .ignoresSafeArea(edges: .bottom)
     }
