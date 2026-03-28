@@ -9,8 +9,7 @@ struct BadgeCapsule: View {
             .font(AppTypography.subtitle3Semibold)
             .foregroundStyle(textColor)
             .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.vertical, 4)
             .overlay(Capsule().stroke(textColor.opacity(0.4), lineWidth: 1))
-            .fixedSize()
     }
 }

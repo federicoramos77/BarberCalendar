@@ -20,6 +20,7 @@ struct FloatingTabBar<Trailing: View>: View {
     @Binding var selectedTab: Int
     let tabs: [TabItem]
     let trailing: Trailing
+    @Namespace private var tabNamespace
 
     init(selectedTab: Binding<Int>, tabs: [TabItem], @ViewBuilder trailing: () -> Trailing) {
         self._selectedTab = selectedTab
@@ -47,7 +48,15 @@ struct FloatingTabBar<Trailing: View>: View {
 
     private func tabButton(_ tab: TabItem) -> some View {
         let isActive = selectedTab == tab.id
-        return Button(action: { selectedTab = tab.id }) {
+        return Button(action: {
+            if #available(iOS 26.0, *) {
+                selectedTab = tab.id
+            } else {
+                withAnimation(.snappy(duration: 0.25)) {
+                    selectedTab = tab.id
+                }
+            }
+        }) {
             VStack(spacing: 3) {
                 Group {
                     if tab.isSystemIcon {
@@ -68,11 +77,20 @@ struct FloatingTabBar<Trailing: View>: View {
             }
             .frame(width: 70, height: 48)
             .foregroundStyle(AppColors.tabBar)
-            .background(
-                RoundedRectangle(cornerRadius: 25)
-                    .fill(isActive ? AppColors.elevatedSurface : .clear)
-            )
+            .background {
+                if isActive {
+                    if #available(iOS 26.0, *) {
+                        RoundedRectangle(cornerRadius: 25)
+                            .fill(AppColors.elevatedSurface)
+                    } else {
+                        RoundedRectangle(cornerRadius: 25)
+                            .fill(AppColors.elevatedSurface)
+                            .matchedGeometryEffect(id: "activeTab", in: tabNamespace)
+                    }
+                }
+            }
         }
+        .buttonStyle(.plain)
     }
 }
 

@@ -29,7 +29,7 @@ enum AppTypography {
     static let subtitle1Semibold = Font.system(size: 14, weight: .semibold)
     static let subtitle1Bold = Font.system(size: 14, weight: .bold)
     static let subtitle2Bold = Font.system(size: 12, weight: .bold)
-    static let subtitle3Semibold = Font.system(size: 11, weight: .semibold)
+    static let subtitle3Semibold = Font.system(size: 10, weight: .semibold)
 
     // MARK: - Body text (Text 1–6)
 

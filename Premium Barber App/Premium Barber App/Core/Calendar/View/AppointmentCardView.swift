@@ -13,6 +13,12 @@ struct AppointmentCardView: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
 
+                if appointment.paymentStatus == .noCard {
+                    BadgeCapsule(text: "no card", textColor: AppColors.noCardText)
+                }
+
+                Spacer(minLength: 0)
+
                 HStack(spacing: 2) {
                     Text(timeHourMinute)
                         .font(AppTypography.text3Regular)
@@ -31,28 +37,17 @@ struct AppointmentCardView: View {
                     .foregroundStyle(AppColors.cardText)
                     .lineLimit(2)
             }
+
+            if appointment.paymentStatus == .failed {
+                Spacer(minLength: 0)
+                BadgeCapsule(text: "payment failed", textColor: AppColors.paymentFailedText)
+            }
         }
         .padding(AppSpacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .frame(height: height, alignment: .top)
         .background(AppColors.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius))
-        .overlay(alignment: .topTrailing) {
-            paymentBadge
-                .offset(x: 8, y: -4)
-        }
-    }
-
-    @ViewBuilder
-    private var paymentBadge: some View {
-        switch appointment.paymentStatus {
-        case .failed:
-            BadgeCapsule(text: "payment failed", textColor: AppColors.paymentFailedText)
-        case .noCard:
-            BadgeCapsule(text: "no card", textColor: AppColors.noCardText)
-        case .paid:
-            EmptyView()
-        }
     }
 
     private var timeHourMinute: String {

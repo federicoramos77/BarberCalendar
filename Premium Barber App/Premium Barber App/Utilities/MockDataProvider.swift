@@ -71,7 +71,7 @@ enum MockDataProvider {
                 id: UUID(),
                 clientName: "james carter",
                 startTime: makeDate(hour: 15, minute: 30, on: date),
-                durationMinutes: 45,
+                durationMinutes: 60,
                 services: ["skin fade", "beard trim"],
                 paymentStatus: .failed
             ),
@@ -86,7 +86,7 @@ enum MockDataProvider {
             Appointment(
                 id: UUID(),
                 clientName: "alex thompson",
-                startTime: makeDate(hour: 17, minute: 0, on: date),
+                startTime: makeDate(hour: 18, minute: 0, on: date),
                 durationMinutes: 45,
                 services: ["fade", "lineup", "beard shape"],
                 paymentStatus: .paid

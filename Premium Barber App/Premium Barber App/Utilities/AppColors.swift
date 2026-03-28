@@ -17,10 +17,8 @@ enum AppColors {
     static let currentTimeGreen = Color(hex: 0x83BB97)
 
     // Payment badges
-    static let paymentFailedBg = Color(hex: 0x461A1B).opacity(0.4)
-    static let paymentFailedText = Color(hex: 0xC5565A)
-    static let noCardBg = Color(hex: 0x493F2E).opacity(0.4)
-    static let noCardText = Color(hex: 0xC4A56A)
+    static let paymentFailedText = Color(hex: 0x793235)
+    static let noCardText = Color(hex: 0x793235)
 
     // Text
     static let primaryText = Color(hex: 0xFDFDFD)
