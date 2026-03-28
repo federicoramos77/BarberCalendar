@@ -13,7 +13,7 @@ struct ErrorStateView: View {
 
             Text("check your connection and try again")
                 .font(AppTypography.text2Medium)
-                .foregroundStyle(AppColors.secondaryText)
+                .foregroundStyle(AppColors.subheadline)
                 .multilineTextAlignment(.center)
 
             CreamCapsuleButton(label: "try again", action: onRetry)

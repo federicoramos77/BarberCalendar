@@ -13,12 +13,21 @@ struct DayOffView: View {
                 .foregroundStyle(AppColors.primaryText)
 
             Text(isToday
-                 ? "enjoy your day off!"
+                 ? "enjoy your day off"
                  : "hope it will be a good one \(barberName)")
                 .font(AppTypography.text1Regular)
-                .foregroundStyle(AppColors.secondaryText)
+                .foregroundStyle(AppColors.subheadline)
 
-            CreamCapsuleButton(label: "update hours", action: {})
+            Button(action: {}) {
+                Text("update hours")
+                    .font(AppTypography.button1Semibold)
+                    .foregroundStyle(AppColors.listItemTitle)
+                    .padding(.horizontal, 32)
+                    .padding(.vertical, 14)
+                    .background(AppColors.darkButtonFill)
+                    .clipShape(Capsule())
+            }
+            .padding(.top, 8)
 
             Spacer()
         }

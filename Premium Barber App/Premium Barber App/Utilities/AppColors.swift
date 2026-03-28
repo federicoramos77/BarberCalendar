@@ -7,6 +7,7 @@ enum AppColors {
     static let screenBackground = Color(hex: 0x121212)
     static let cardBackground = Color(hex: 0x1C1C1C)
     static let elevatedSurface = Color(hex: 0x262626)
+    static let darkButtonFill = Color(hex: 0x232323)
 
     // Day strip
     static let todayHighlight = Color(hex: 0x262626)
@@ -22,9 +23,10 @@ enum AppColors {
     static let noCardText = Color(hex: 0xC4A56A)
 
     // Text
-    static let primaryText = Color.white
+    static let primaryText = Color(hex: 0xFDFDFD)
     static let pickerTextList2 = Color(hex: 0xDDDDDD)
     static let listItemTitle = Color(hex: 0xFBFBFB)
+    static let subheadline = Color(hex: 0x929292)
     static let listItem = Color(hex: 0xACACAC)
     static let cardText = Color(hex: 0x888888)
     static let secondaryText = Color(hex: 0x888888)
@@ -36,7 +38,7 @@ enum AppColors {
     static let gridLine = Color.white.opacity(0.06)
 
     // Buttons
-    static let buttonBackground = Color(hex: 0xF8ECDB)
+    static let buttonBackground = Color(hex: 0xE0E0E0)
     static let buttonText = Color(hex: 0x121212)
 
     // Tab bar

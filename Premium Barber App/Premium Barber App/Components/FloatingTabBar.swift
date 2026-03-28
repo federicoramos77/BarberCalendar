@@ -37,7 +37,7 @@ struct FloatingTabBar<Trailing: View>: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 6)
             .background(AppColors.tabBarBackground, in: Capsule())
-            .glassEffect()
+            .compatGlass()
 
             trailing
         }

@@ -15,7 +15,7 @@ struct MainTabView: View {
             Group {
                 switch selectedTab {
                 case 1: CalendarDayView()
-                case 4: placeholderTab("profile")
+                case 4: ErrorStateView(onRetry: { selectedTab = 1 })
                 default: placeholderTab(tabs.first(where: { $0.id == selectedTab })?.label ?? "")
                 }
             }
@@ -26,7 +26,7 @@ struct MainTabView: View {
                     Circle()
                         .fill(AppColors.tabBarBackground)
                         .frame(width: 56)
-                        .glassEffect()
+                        .compatGlass()
                         .overlay(
                             Circle()
                                 .overlay(
@@ -38,6 +38,7 @@ struct MainTabView: View {
                                 .clipShape(Circle())
                         )
                 }
+                .buttonStyle(.plain)
             }
         }
         .ignoresSafeArea(edges: .bottom)

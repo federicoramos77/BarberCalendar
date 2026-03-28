@@ -8,11 +8,11 @@ struct EmptyStateView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 20, height: 20)
-                .foregroundStyle(AppColors.secondaryText)
+                .foregroundStyle(AppColors.subheadline)
 
             Text("nothing booked yet")
                 .font(AppTypography.text1Regular)
-                .foregroundStyle(AppColors.secondaryText)
+                .foregroundStyle(AppColors.subheadline)
         }
         .padding(.vertical, 12)
     }
