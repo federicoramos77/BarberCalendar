@@ -9,6 +9,10 @@ import SwiftUI
 
 @main
 struct Premium_Barber_AppApp: App {
+    init() {
+        FontRegistration.registerFonts()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
