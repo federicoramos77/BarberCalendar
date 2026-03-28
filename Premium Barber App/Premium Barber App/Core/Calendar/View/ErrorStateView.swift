@@ -8,7 +8,7 @@ struct ErrorStateView: View {
             Spacer()
 
             Text("something went wrong")
-                .font(AppTypography.h3Black)
+                .font(AppTypography.h4Bold)
                 .foregroundStyle(AppColors.primaryText)
 
             Text("check your connection and try again")

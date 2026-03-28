@@ -9,9 +9,9 @@ enum AppTypography {
     static let h1Bold = Font.enkel(size: 34, weight: .bold)
     static let h1Semibold = Font.enkel(size: 34, weight: .semibold)
     static let h2Bold = Font.enkel(size: 28, weight: .bold)
-    static let h3Black = Font.enkel(size: 22, weight: .black)
-    static let h4Bold = Font.enkel(size: 18, weight: .bold)
-    static let h5Bold = Font.enkel(size: 16, weight: .bold)
+    static let h3Black = Font.enkel(size: 26, weight: .black)
+    static let h4Bold = Font.enkel(size: 24, weight: .bold)
+    static let h5Bold = Font.enkel(size: 22, weight: .bold)
 
     // MARK: - Titles (Title 1–5)
 
@@ -28,6 +28,7 @@ enum AppTypography {
     static let subtitle1Semibold = Font.enkel(size: 14, weight: .semibold)
     static let subtitle1Bold = Font.enkel(size: 14, weight: .bold)
     static let subtitle2Bold = Font.enkel(size: 12, weight: .bold)
+    static let subtitle2Semibold = Font.enkel(size: 12, weight: .semibold)
     static let subtitle3Semibold = Font.enkel(size: 10, weight: .semibold)
 
     // MARK: - Body text (Text 1–6)
@@ -51,26 +52,25 @@ enum AppTypography {
 
     // MARK: - Buttons (Button 1–4)
 
-    static let button1Semibold = Font.enkel(size: 16, weight: .semibold)
-    static let button1Bold = Font.enkel(size: 16, weight: .bold)
-    static let button2Bold = Font.enkel(size: 14, weight: .bold)
+    static let button1Semibold = Font.enkel(size: 14, weight: .semibold)
+    static let button1Bold = Font.enkel(size: 14, weight: .bold)
+    static let button2Bold = Font.enkel(size: 13, weight: .bold)
     static let button3Medium = Font.enkel(size: 12, weight: .medium)
     static let button4Semibold = Font.enkel(size: 14, weight: .semibold)
     static let buttonNumberSemibold = Font.enkel(size: 12, weight: .semibold)
 
     // MARK: - Calendar
 
-    static let calendarTitle = Font.enkel(size: 30, weight: .medium)
+    static let calendarTitle = Font.enkel(size: 32, weight: .bold)
     static let calendar1Semibold = Font.enkel(size: 17, weight: .semibold)
     static let calendar1Bold = Font.enkel(size: 17, weight: .bold)
     static let calendar2Semibold = Font.enkel(size: 14, weight: .semibold)
-    static let calendarWeekday = Font.enkel(size: 11, weight: .semibold)
+    static let calendarWeekday = Font.enkel(size: 9, weight: .medium)
+    static let statusBold = Font.enkel(size: 10, weight: .bold)
 
     // MARK: - Time format
 
-    static let timeFormat1Medium = Font.enkel(size: 13, weight: .medium)
-    static let timeFormat1Semibold = Font.enkel(size: 13, weight: .semibold)
-    static let timeFormat2Semibold = Font.enkel(size: 12, weight: .semibold)
+    static let timeFormat1Semibold = Font.enkel(size: 18, weight: .semibold)
 
     // MARK: - Pickers
 

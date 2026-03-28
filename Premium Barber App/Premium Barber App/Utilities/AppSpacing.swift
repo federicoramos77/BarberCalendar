@@ -2,8 +2,9 @@ import SwiftUI
 
 enum AppSpacing {
     static let screenHorizontalPadding: CGFloat = 16
-    static let dayStripItemWidth: CGFloat = 50
-    static let dayStripSpacing: CGFloat = 2
+    static let dayStripItemWidth: CGFloat = 48
+    static let dayStripItemHeight: CGFloat = 68
+    static let dayStripSpacing: CGFloat = 6
 
     static let hourRowHeight: CGFloat = 100
     static let timeGridLeadingWidth: CGFloat = 52

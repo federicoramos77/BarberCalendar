@@ -9,51 +9,43 @@ struct DayStripCell: View {
     }
 
     private var dayNumberColor: Color {
-        if isSelected { return AppColors.primaryText }
         if isPast { return AppColors.pastDay }
+        if isSelected { return AppColors.calendarTitle }
         return AppColors.primaryText
     }
 
-    private var dayAbbreviationColor: Color {
-        if isSelected { return AppColors.primaryText }
+    private var secondaryColor: Color {
         if isPast { return AppColors.pastDay }
-        return AppColors.secondaryText
-    }
-
-    private var countColor: Color {
-        if isSelected { return AppColors.primaryText }
-        if isPast { return AppColors.pastDay }
+        if isSelected { return AppColors.calendarTitle }
         return AppColors.secondaryText
     }
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: AppSpacing.dayStripSpacing) {
             Text(day.dayAbbreviation)
                 .font(AppTypography.calendarWeekday)
-                .foregroundStyle(dayAbbreviationColor)
+                .foregroundStyle(secondaryColor)
 
-            VStack(spacing: 2) {
-                Text("\(day.dayNumber)")
-                    .font(AppTypography.calendar1Semibold)
-                    .foregroundStyle(dayNumberColor)
+            Text("\(day.dayNumber)")
+                .font(AppTypography.calendar1Semibold)
+                .foregroundStyle(dayNumberColor)
 
-                if day.isDayOff {
-                    Image(systemName: "moon")
-                        .font(.system(size: 9))
-                        .foregroundStyle(isPast ? AppColors.pastDay : AppColors.tertiaryText)
-                } else {
-                    Text("\(day.appointmentCount)")
-                        .font(AppTypography.text6Regular)
-                        .foregroundStyle(countColor)
-                }
+            if day.isDayOff {
+                Image(systemName: "moon")
+                    .font(.system(size: 9))
+                    .foregroundStyle(isPast ? AppColors.pastDay : AppColors.tertiaryText)
+            } else {
+                Text("\(day.appointmentCount)")
+                    .font(AppTypography.text6Regular)
+                    .foregroundStyle(secondaryColor)
             }
-            .frame(width: 40, height: 46)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? AppColors.todayHighlight : .clear)
-            )
+            
         }
-        .frame(width: AppSpacing.dayStripItemWidth)
+        .frame(width: AppSpacing.dayStripItemWidth, height: AppSpacing.dayStripItemHeight, alignment: .center)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(AppColors.todayHighlight, lineWidth: isSelected ? 1 : 0)
+        )
     }
 }
 

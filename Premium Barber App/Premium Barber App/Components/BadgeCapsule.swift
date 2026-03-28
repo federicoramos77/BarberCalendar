@@ -6,7 +6,7 @@ struct BadgeCapsule: View {
 
     var body: some View {
         Text(text)
-            .font(AppTypography.subtitle3Semibold)
+            .font(AppTypography.statusBold)
             .foregroundStyle(textColor)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)

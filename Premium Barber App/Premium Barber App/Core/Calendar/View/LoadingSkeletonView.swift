@@ -56,20 +56,12 @@ struct LoadingSkeletonView: View {
                     // Card 2: no badge
                     skeletonCard(height: 90, linesCount: 3, showBadge: false)
 
-                    // Time label
-                    HStack {
-                        RoundedRectangle(cornerRadius: 4)
-                            .fill(AppColors.skeletonBase)
-                            .frame(width: 30, height: 12)
-                            .shimmer()
-                        Spacer()
-                    }
-
                     // Card 3: with badge
                     skeletonCard(height: 80, linesCount: 3, showBadge: true)
-
+                        .padding(.bottom, 60)
+                    
                     // Card 4: small
-                    skeletonCard(height: 50, linesCount: 2, showBadge: true)
+                    skeletonCard(height: 70, linesCount: 2, showBadge: true)
                 }
                 .padding(.horizontal, AppSpacing.screenHorizontalPadding)
                 .padding(.leading, AppSpacing.timeGridLeadingWidth)

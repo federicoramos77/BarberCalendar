@@ -7,11 +7,11 @@ struct HourRow: View {
         HStack(alignment: .top, spacing: 0) {
             HStack(spacing: 4) {
                 Text(hourNumber)
-                    .font(AppTypography.timeFormat1Medium)
+                    .font(AppTypography.timeFormat1Semibold)
                     .foregroundStyle(AppColors.pickerTextList2)
                 Text(hourPeriod)
-                    .font(AppTypography.timeFormat1Medium)
-                    .foregroundStyle(AppColors.secondaryText)
+                    .font(AppTypography.subtitle2Semibold)
+                    .foregroundStyle(AppColors.pickerTimeFormat)
             }
             .frame(width: AppSpacing.timeGridLeadingWidth, alignment: .leading)
             .offset(y: -7)

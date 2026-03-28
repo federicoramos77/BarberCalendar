@@ -9,18 +9,16 @@ struct DayOffView: View {
             Spacer()
 
             Text("day off")
-                .font(AppTypography.h2Bold)
+                .font(AppTypography.h4Bold)
                 .foregroundStyle(AppColors.primaryText)
 
-            Text(isToday
-                 ? "enjoy your day off"
-                 : "hope it will be a good one \(barberName)")
-                .font(AppTypography.text1Regular)
+            Text(isToday ? "enjoy your day off!" : "hope it will be a good one \(barberName)")
+                .font(AppTypography.text2Medium)
                 .foregroundStyle(AppColors.subheadline)
 
             Button(action: {}) {
                 Text("update hours")
-                    .font(AppTypography.button1Semibold)
+                    .font(AppTypography.button1Bold)
                     .foregroundStyle(AppColors.listItemTitle)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 14)
@@ -38,7 +36,13 @@ struct DayOffView: View {
 #Preview {
     VStack {
         DayOffView(isToday: true, barberName: "malik")
-        Divider()
+    }
+    .background(AppColors.screenBackground)
+    .preferredColorScheme(.dark)
+}
+
+#Preview {
+    VStack {
         DayOffView(isToday: false, barberName: "malik")
     }
     .background(AppColors.screenBackground)

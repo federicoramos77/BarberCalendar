@@ -17,12 +17,14 @@ struct HeaderView: View {
             if showTodayPill {
                 Button(action: onTodayTapped) {
                     Text("today")
-                        .font(AppTypography.subtitle1Semibold)
-                        .foregroundStyle(AppColors.primaryText)
+                        .font(AppTypography.button2Bold)
+                        .foregroundStyle(AppColors.listItemTitle)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
+                        .frame(height: 40)
                         .background(AppColors.elevatedSurface)
                         .clipShape(Capsule())
+                        .compatGlass()
                 }
             }
 
@@ -32,10 +34,11 @@ struct HeaderView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 16, height: 16)
-                    .foregroundStyle(AppColors.secondaryText)
-                    .frame(width: 36, height: 36)
+                    .foregroundStyle(AppColors.listItemTitle)
+                    .frame(width: 40, height: 40)
                     .background(AppColors.cardBackground)
                     .clipShape(Circle())
+                    .compatGlass()
             }
         }
         .padding(.horizontal, AppSpacing.screenHorizontalPadding)

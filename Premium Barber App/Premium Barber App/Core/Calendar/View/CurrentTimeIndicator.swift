@@ -10,7 +10,7 @@ struct CurrentTimeIndicator: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(timeString)
-                .font(AppTypography.timeFormat2Semibold)
+                .font(AppTypography.subtitle3Semibold)
                 .foregroundStyle(AppColors.primary900)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)

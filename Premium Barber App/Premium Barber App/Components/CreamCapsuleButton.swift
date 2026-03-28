@@ -7,7 +7,7 @@ struct CreamCapsuleButton: View {
     var body: some View {
         Button(action: action) {
             Text(label)
-                .font(AppTypography.button1Semibold)
+                .font(AppTypography.button1Bold)
                 .foregroundStyle(AppColors.buttonText)
                 .padding(.horizontal, 32)
                 .padding(.vertical, 14)
