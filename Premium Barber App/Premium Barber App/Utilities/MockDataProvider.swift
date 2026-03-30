@@ -23,11 +23,12 @@ enum MockDataProvider {
                     isDayOff: false
                 )
             case 0:
+                let todayOff = ProcessInfo.processInfo.environment["TODAY_OFF"] == "true"
                 return DayData(
                     id: UUID(),
                     date: date,
-                    appointments: todayAppointments(for: date),
-                    isDayOff: false
+                    appointments: todayOff ? [] : todayAppointments(for: date),
+                    isDayOff: todayOff
                 )
             case 1:
                 return DayData(
