@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ShimmerModifier: ViewModifier {
+    var cornerRadius: CGFloat = 0
     @State private var phase: CGFloat = -1
 
     func body(content: Content) -> some View {
@@ -19,7 +20,7 @@ struct ShimmerModifier: ViewModifier {
                     .frame(width: geo.size.width * 0.6)
                     .offset(x: phase * geo.size.width)
                 }
-                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
             )
             .onAppear {
                 withAnimation(
@@ -33,7 +34,7 @@ struct ShimmerModifier: ViewModifier {
 }
 
 extension View {
-    func shimmer() -> some View {
-        modifier(ShimmerModifier())
+    func shimmer(cornerRadius: CGFloat = 0) -> some View {
+        modifier(ShimmerModifier(cornerRadius: cornerRadius))
     }
 }

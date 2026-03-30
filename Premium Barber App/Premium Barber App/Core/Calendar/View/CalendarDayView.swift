@@ -27,7 +27,7 @@ struct CalendarDayView: View {
 
             switch viewModel.dayState {
             case .loading:
-                LoadingSkeletonView()
+                LoadingView()
 
             case .error:
                 ErrorStateView(onRetry: { viewModel.retry() })

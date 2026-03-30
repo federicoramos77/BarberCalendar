@@ -3,8 +3,11 @@ import SwiftUI
 struct AppointmentCardView: View {
     let appointment: Appointment
     let height: CGFloat
+    var isCompact: Bool = false
 
     var body: some View {
+        let badge = badgeContent
+
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Text(appointment.clientName)
@@ -13,8 +16,8 @@ struct AppointmentCardView: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
 
-                if appointment.paymentStatus == .noCard {
-                    BadgeCapsule(text: "no card", textColor: AppColors.noCardText)
+                if !isCompact, let badge {
+                    BadgeCapsule(text: badge.text, textColor: badge.color)
                 }
 
                 Spacer(minLength: 0)
@@ -38,9 +41,9 @@ struct AppointmentCardView: View {
                     .lineLimit(2)
             }
 
-            if appointment.paymentStatus == .failed {
+            if isCompact, let badge {
                 Spacer(minLength: 0)
-                BadgeCapsule(text: "payment failed", textColor: AppColors.paymentFailedText)
+                BadgeCapsule(text: badge.text, textColor: badge.color)
             }
         }
         .padding(AppSpacing.cardPadding)
@@ -48,6 +51,14 @@ struct AppointmentCardView: View {
         .frame(height: height, alignment: .top)
         .background(AppColors.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius))
+    }
+
+    private var badgeContent: (text: String, color: Color)? {
+        switch appointment.paymentStatus {
+        case .noCard: ("no card", AppColors.noCardText)
+        case .failed: ("payment failed", AppColors.paymentFailedText)
+        case .paid: nil
+        }
     }
 
     private var timeHourMinute: String {

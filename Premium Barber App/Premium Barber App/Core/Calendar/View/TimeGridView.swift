@@ -31,7 +31,7 @@ struct TimeGridView: View {
                                 .offset(y: yOffset(for: currentTime))
                         }
                     }
-                    .frame(height: AppSpacing.totalGridHeight, alignment: .topLeading)
+                    .frame(height: AppSpacing.totalGridHeight + AppSpacing.tabBarBottomPadding, alignment: .topLeading)
                 }
                 .onAppear {
                     if showCurrentTimeIndicator {
@@ -62,7 +62,8 @@ struct TimeGridView: View {
             let colWidth = (cardAreaWidth / CGFloat(item.totalColumns)) - 4
             AppointmentCardView(
                 appointment: item.appointment,
-                height: cardHeight(for: item.appointment)
+                height: cardHeight(for: item.appointment),
+                isCompact: item.totalColumns > 1
             )
             .frame(width: max(colWidth, 60))
             .offset(
@@ -85,7 +86,7 @@ struct TimeGridView: View {
     }
 
     private func cardHeight(for appointment: Appointment) -> CGFloat {
-        max(CGFloat(appointment.durationMinutes) / 60.0 * AppSpacing.hourRowHeight, 50)
+        max(CGFloat(appointment.durationMinutes) / 60.0 * AppSpacing.hourRowHeight - AppSpacing.cardVerticalGap, 50)
     }
 
     // MARK: - Overlap Algorithm

@@ -55,7 +55,7 @@ enum MockDataProvider {
                 id: UUID(),
                 clientName: "john jones",
                 startTime: makeDate(hour: 13, minute: 0, on: date),
-                durationMinutes: 30,
+                durationMinutes: 45,
                 services: ["buzz cut"],
                 paymentStatus: .paid
             ),
@@ -79,7 +79,7 @@ enum MockDataProvider {
                 id: UUID(),
                 clientName: "darius wright",
                 startTime: makeDate(hour: 17, minute: 0, on: date),
-                durationMinutes: 30,
+                durationMinutes: 45,
                 services: ["hot towel shave"],
                 paymentStatus: .noCard
             ),
@@ -121,16 +121,22 @@ enum MockDataProvider {
         ]
         let statuses: [Appointment.PaymentStatus] = [.paid, .paid, .paid, .failed, .noCard]
 
+        let seed = calendar.component(.day, from: date)
+
         return (0..<min(count, names.count)).map { i in
             let hour = 9 + (i * 45) / 60
             let minute = (i * 45) % 60
+            let nameIndex = (i + seed) % names.count
+            let serviceIndex = (i + seed * 3) % allServices.count
+            let statusIndex = (i + seed) % statuses.count
+            let durationIndex = (i + seed) % 3
             return Appointment(
                 id: UUID(),
-                clientName: names[i],
+                clientName: names[nameIndex],
                 startTime: makeDate(hour: hour, minute: minute, on: date),
-                durationMinutes: [30, 45, 60][i % 3],
-                services: allServices[i % allServices.count],
-                paymentStatus: statuses[i % statuses.count]
+                durationMinutes: [45, 60, 75][durationIndex],
+                services: allServices[serviceIndex],
+                paymentStatus: statuses[statusIndex]
             )
         }
     }

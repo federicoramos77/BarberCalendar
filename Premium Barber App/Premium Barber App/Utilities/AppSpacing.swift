@@ -10,6 +10,8 @@ enum AppSpacing {
     static let timeGridLeadingWidth: CGFloat = 52
     static let cardCornerRadius: CGFloat = 12
     static let cardPadding: CGFloat = 10
+    static let cardVerticalGap: CGFloat = 4
+    static let tabBarBottomPadding: CGFloat = 80
 
     static let gridStartHour: Int = 7
     static let gridEndHour: Int = 21
